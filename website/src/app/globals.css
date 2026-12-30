@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  --background: #05060c;
+  --foreground: #e8e9f5;
+  --surface: #0e1020;
+  --surface-glass: rgba(16, 18, 36, 0.55);
+  --border: #262a47;
+  --brand: #7c5cff;
+  --brand-dark: #4c3bb0;
+  --accent: #22d3ee;
+  --violet: #a855f7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-accent: var(--accent);
+  --color-violet: var(--violet);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+.terminal-chip {
+  font-family: var(--font-mono), monospace;
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* Premium glass card surface. Uses an inset box-shadow (not `border`) so it never
+   fights with Tailwind's directional border utilities applied alongside it. */
+.glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Animated gradient border that fades in on hover, layered via a masked pseudo-element. */
+.glow-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--brand), var(--accent), var(--violet));
+  background-size: 200% 200%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.glow-border:hover::before {
+  opacity: 1;
+  animation: gradient-x 3s linear infinite;
+}
+
+.text-glow {
+  text-shadow: 0 0 24px rgba(124, 92, 255, 0.35);
+}
+
+/* Ambient "AI acceleration" background: drifting glow orbs + a slowly panning circuit grid. */
+.bg-fx {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--background);
+  background-image:
+    linear-gradient(to right, rgba(124, 92, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 92, 255, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: grid-pan 40s linear infinite;
+}
+
+.bg-fx::before,
+.bg-fx::after {
+  content: "";
+  position: absolute;
+  width: 46rem;
+  height: 46rem;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.22;
+}
+
+.bg-fx::before {
+  top: -14rem;
+  left: -10rem;
+  background: var(--brand);
+  animation: drift-a 22s ease-in-out infinite;
+}
+
+.bg-fx::after {
+  bottom: -16rem;
+  right: -12rem;
+  background: var(--accent);
+  animation: drift-b 26s ease-in-out infinite;
+}
+
+@keyframes grid-pan {
+  from { background-position: 0 0; }
+  to { background-position: 480px 480px; }
+}
+
+@keyframes drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6rem, 4rem) scale(1.15); }
+}
+
+@keyframes drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-5rem, -3rem) scale(1.1); }
+}
+
+/* Infinite marquee strip for the hero's scrolling tech ticker. */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes gradient-x {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Pure-CSS word-reveal used by SplitText: no JS observer involved, so it can't
+   get stuck waiting on an IntersectionObserver that never fires. */
+@keyframes word-reveal {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0%); }
+}
+
+.word-reveal {
+  opacity: 0;
+  animation: word-reveal 0.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
