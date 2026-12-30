@@ -5,6 +5,8 @@ import Link from "next/link";
 
 
 
+export const dynamic = "force-dynamic";
+
 const modules = [
   {
     title: "Module 1 — Linux Administration & AI Foundations",

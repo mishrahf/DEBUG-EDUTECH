@@ -3,6 +3,8 @@ import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/motion/Reveal";
 
+export const dynamic = "force-dynamic";
+
 export default function ContactPage() {
   return (
     <div className="flex min-h-screen flex-col">

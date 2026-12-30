@@ -23,3 +23,13 @@
 **/values.dev.yaml
 LICENSE
 README.md
+
+# local state and secrets that must not end up in the image
+**/.env*
+**/.next
+**/.claude
+**/*.tsbuildinfo
+prisma/*.db
+prisma/*.db-journal
+public/uploads/*
+!public/uploads/.gitkeep
