@@ -15,14 +15,15 @@ RUN npm ci --include=dev
 COPY . .
 RUN npx prisma generate && npm run build
 
-# The SQLite database and uploaded photos live in volumes, not in the image
+# The SQLite database and uploaded photos live on the disk mounted at /data
 ENV NODE_ENV=production
 ENV DATABASE_URL=file:/data/app.db
-RUN mkdir -p /data public/uploads && chown -R node:node /data public/uploads .next
-VOLUME ["/data", "/app/public/uploads"]
+ENV UPLOADS_DIR=/data/uploads
+RUN mkdir -p /data/uploads && chown -R node:node /data .next
+VOLUME ["/data"]
 
-USER node
 EXPOSE 3000
 
-# AUTH_SECRET must be supplied at runtime (docker run --env-file .env ...)
-CMD ["sh", "-c", "npx prisma migrate deploy && exec npx next start -H 0.0.0.0 -p ${PORT:-3000}"]
+# AUTH_SECRET must be supplied at runtime, plus ADMIN_SEED_PASSWORD on first start.
+# Starts as root only to fix the ownership of a mounted disk, then runs as "node".
+CMD ["sh", "docker-start.sh"]

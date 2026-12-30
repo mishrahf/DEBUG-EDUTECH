@@ -36,6 +36,14 @@ To change them, edit `ADMIN_SEED_USERNAME` / `ADMIN_SEED_PASSWORD` in `.env` and
 - Replace `AUTH_SECRET` in `.env` with a long random string.
 - Replace placeholder faculty/placement entries from the admin dashboard.
 
+## Deploying with Docker (e.g. Render)
+
+- Mount a persistent disk at `/data`. It holds the database (`/data/app.db`) and uploaded photos
+  (`/data/uploads`); without it both are lost on every redeploy.
+- Set `AUTH_SECRET` to a long random string.
+- Set `ADMIN_SEED_PASSWORD` (and optionally `ADMIN_SEED_USERNAME`, default `admin`). The admin user
+  is created on startup only if no admin exists yet; changing these later does not change the password.
+
 ## Project structure
 
 - `src/app/` — public pages: home, `/course` (FDE program details), `/faculty`, `/placements`, `/contact`
